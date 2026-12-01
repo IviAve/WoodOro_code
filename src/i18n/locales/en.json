@@ -1,0 +1,111 @@
+{
+  "game": "GAME",
+  "welcome": "Welcome!",
+  "ready": "Ready for the challenge?",
+  "play": "PLAY",
+  "attempts": "Attempts",
+
+  "goal": "Goal",
+
+
+"internet": {
+  "noConnectionTitle": "No internet connection",
+  "noConnectionMessage": "Please check your internet connection and try again."
+},
+
+  
+  "levels": {
+    
+    "chooseLevel": "Choose a Level",
+    "minMoves": "Minimum Moves",
+"maxMoves": "Maximum Moves",
+"attempts": "Attempts",
+
+  
+  "current": "CURRENT",
+  "level": "Level",
+  "completed": "Completed",
+  
+  "replay": "Replay"
+
+  },
+  "hiddenFigureSingular": "1 hidden piece",
+"hiddenFigurePlural": "{{count}} hidden pieces",
+  "theme": {
+    "choose": "Choose Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "training": {
+    "rateTitle": "Enjoying WoodOro?",
+"rateDescription": "Congratulations on completing the training levels! If you enjoy the game, we'd love your rating and review.",
+"rateButton": "Rate the game",
+"rateLater": "Maybe later",
+ 
+  "title": "🧩 Training",
+  "subtitle": "Learn to arrange the pieces step by step",
+  "level": "Level {{level}}",
+"instructions": "Drag each colored piece onto its matching empty space.",
+"hiddenPieces": "Hidden pieces",
+"invalidPlacement": "This piece does not fit here. Try again!",
+"mustMatchSpot": "The piece must be placed in its matching spot.",
+"completed": "Well done! Level completed!",
+"backToTraining": "Back to training",
+"nextLevel": "Next level →",
+"restart": "Restart",
+"allLevels": "Levels A–T"
+},
+"shareMessage": "🧩 Try WoodOro — a logic puzzle game where every move matters!",
+"shareLink": "Download it on Google Play:",
+  "language": {
+  "bulgarian": "🇧🇬 Bulgarian",
+  "english": "🇬🇧 English",
+  "choose": "Choose language"
+},
+"shareGame": "Share WoodOro with friends",
+"settings": {
+
+  "rateGame": "Rate the game",
+"rateGameDescription": "Enjoying WoodOro? Support us with a rating on Google Play.",
+"weatherAnywhere": "Weather Anywhere",
+"weatherAnywhereDescription": "Check the weather over your selected points and locations.",
+"bagroo": "BagRoo",
+"bagrooDescription": "Create lists for trips, holidays, camping, shopping and everything you don't want to forget.",
+"openGooglePlay": "Open in Google Play →",
+  "sound": "Sounds",
+"music": "Music",
+"on": "On",
+"off": "Off",
+  "title": "Settings",
+  "privacy": "Privacy Policy",
+  "privacyDescription": "Learn how WoodOro uses and protects your data.",
+  "otherApps": "More Apps",
+  "otherAppsDescription": "Discover other apps by IviAve."
+},
+"hintSearching": "Searching...",
+"close": "Close",
+"level": "Level",
+  "moves": "Moves",
+  "difficulty": "Difficulty",
+  "chooseAPiece": "Choose a piece",
+
+  "levelComplete": "Level Complete!",
+"greatJob": "Great job!",
+"cells": "Cells",
+"nextLevel": "Next Level →",
+"allLevelsCompleted": "All levels completed!",
+"variationsShort": "Solutions",
+"woodenPuzzle": "WOODEN PUZZLE",
+
+"woodenPieces": "WOODEN PIECES",
+"placeAllPieces": "PLACE ALL THE PIECES ON THE BOARD",
+"congratulations": "CONGRATULATIONS!",
+"levelCompleted": "LEVEL {{level}} COMPLETED!",
+
+"finish": "FINISH",
+  "loadingLevel": "Loading level...",
+  "tapToClose": "Tap to close",
+  "hint": "Hint"
+
+}

@@ -1,0 +1,119 @@
+
+  
+
+  {
+    "game": "ИГРА",
+    "welcome": "Добре дошли!",
+    "ready": "Готови ли сте за предизвикателството?",
+    "play": "ИГРАЙ",
+    "attempts": "Опити",
+    "goal": "Подсказка",
+ "loadingLevel": "Зареждане на нивото...",
+
+    "shareMessage": "🧩 Опитай WoodOro — логическа пъзел игра, в която всяко движение има значение!",
+"shareLink": "Изтегли я от Google Play:",
+
+"training": {
+  "rateTitle": "Харесва ли ти WoodOro?",
+"rateDescription": "Поздравления за завършените тренировъчни нива! Ако ти харесва играта, ще се радваме да ни оставиш оценка и отзив.",
+"rateButton": "Оцени играта",
+"rateLater": "По-късно",
+  
+  "title": "🧩 Тренировка",
+  "subtitle": "Научи се да подреждаш фигурите стъпка по стъпка",
+  
+"level": "Ниво {{level}}",
+"instructions": "Влачи всяка цветна фигура върху съответното празно място.",
+"hiddenPieces": "Скрити фигури",
+"invalidPlacement": "Тази фигура не пасва тук. Опитай отново!",
+"mustMatchSpot": "Фигурата трябва да бъде на своето място.",
+"completed": "Браво! Нивото е завършено!",
+"backToTraining": "Към обучението",
+"nextLevel": "Следващо ниво →",
+"restart": "Отначало",
+"allLevels": "Нива A–T"
+
+},
+"shareGame": "Сподели WoodOro с приятели",
+
+    "levels": {
+      "chooseLevel": "Избери ниво",
+      "minMoves": "Минимум ходове",
+"maxMoves": "Максимум ходове",
+"attempts": "Опити",
+
+ 
+  "current": "ТЕКУЩО",
+  "level": "Ниво",
+  "completed": "Завършено",
+  
+  "replay": "Играй отново"
+
+    },
+
+    "internet": {
+  "noConnectionTitle": "Няма връзка с интернет",
+  "noConnectionMessage": "Моля, проверете интернет връзката си и опитайте отново."
+},
+
+    "theme": {
+      "choose": "Избери тема",
+      "light": "Светла",
+      "dark": "Тъмна",
+      "system": "Системна"
+    },
+    "language": {
+  "bulgarian": "🇧🇬 Български",
+  "english": "🇬🇧 English",
+  "choose": "Избери език"
+},
+"hintSearching": "Търся...",
+"hiddenFigureSingular": "1 скрита фигура",
+"hiddenFigurePlural": "{{count}} скрити фигури",
+
+"settings": {
+  "rateGame": "Оцени играта и остави отзив",
+"rateGameDescription": "Харесва ли ти WoodOro? Подкрепи ни с оценка в Google Play.",
+
+ 
+"weatherAnywhere": "Времето над твоите точки",
+"weatherAnywhereDescription": "Следи времето над избрани от теб точки и места.",
+"bagroo": "BagRoo",
+"bagrooDescription": "Създавай списъци за пътуване, почивка, къмпинг, покупки и всичко, което не искаш да забравиш.",
+"openGooglePlay": "Отвори в Google Play →",
+  
+ "sound": "Звуци",
+"music": "Музика",
+"on": "Вкл.",
+"off": "Изкл.",
+  
+  "title": "Настройки",
+  "privacy": "Поверителност",
+  "privacyDescription": "Прочети как WoodOro използва и защитава твоите данни.",
+  "otherApps": "Други приложения",
+  "otherAppsDescription": "Разгледай другите приложения на IviAve."
+
+},
+"close": "Затвори",
+"level": "Ниво",
+  "moves": "Ходове",
+  "difficulty": "Трудност",
+  "chooseAPiece": "Избери фигура",
+
+  "levelComplete": "Нивото е завършено!",
+"greatJob": "Браво!",
+"cells": "Клетки",
+"nextLevel": "Следващо ниво →",
+"allLevelsCompleted": "Всички нива са завършени!",
+"variationsShort": "Варианти",
+"woodenPuzzle": "ДЪРВЕН ПЪЗЕЛ",
+
+"woodenPieces": "ДЪРВЕНИ ФИГУРИ",
+"placeAllPieces": "ПОДРЕДИ ВСИЧКИ ФИГУРИ ВЪРХУ ДЪСКАТА",
+"congratulations": "ПОЗДРАВЛЕНИЯ!",
+"levelCompleted": "НИВО {{level}} Е ЗАВЪРШЕНО!",
+"finish": "КРАЙ",
+"tapToClose": "Докосни, за да затвориш",
+"hint": "Подсказка"
+
+  }

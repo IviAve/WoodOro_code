@@ -1,0 +1,64 @@
+{
+  "expo": {
+    "name": "WoodOro",
+    "slug": "woodoro",
+    "version": "1.0.6",
+    "orientation": "default",
+    "icon": "./assets/images/woodoro-icon-512.png",
+    "scheme": "woodoro",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "icon": "./assets/images/woodoro-icon-512.png"
+    },
+    "android": {
+      "package": "com.Woodoro.woodoro",
+      "versionCode": 6,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/woodoro-icon-512.png",
+        "backgroundColor": "#E8D5B5"
+      },
+      "predictiveBackGestureEnabled": false,
+      "userInterfaceStyle": "automatic",
+      "permissions": [
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/woodoro-icon-512.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#E8D5B5",
+          "image": "./assets/images/image_WoodOro.png",
+          "imageWidth": 76
+        }
+      ],
+      "expo-localization",
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      "expo-asset",
+      "expo-image",
+      "expo-web-browser"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "53e7c312-8884-4753-82b1-f96177f73f2a"
+      }
+    }
+  }
+}
