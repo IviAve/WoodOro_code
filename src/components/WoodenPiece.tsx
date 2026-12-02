@@ -29,6 +29,7 @@ type WoodenPieceProps = {
   // color?: "dark" | "light" | "medium";
   color: WoodColor;
   scale: number;
+  isActive?: boolean;
 
   onTouchStart?: (
     pageX: number,
@@ -58,6 +59,7 @@ export default function WoodenPiece({
   if (beads.length === 0) return null;
 
   const wood = getWoodPalette(color);
+  
 
   const minX = Math.min(...beads.map((b) => b.x)) - RADIUS - PADDING;
   const maxX = Math.max(...beads.map((b) => b.x)) + RADIUS + PADDING;

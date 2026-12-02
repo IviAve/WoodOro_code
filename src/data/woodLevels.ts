@@ -21,6 +21,7 @@ export type WoodDifficulty =
   | "MEDIUM"
   | "HARD"
   | "EXTREME";
+  
 
 
 export type WoodLevel = {

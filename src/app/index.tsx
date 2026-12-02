@@ -18,6 +18,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { changeLanguage } from "@/i18n/index";
 
 
+import Snowfall from "@/components/Snowfall";
+
 import { useGameAudio } from "@/audio/AudioProvider";
 
 import { useState } from "react";
@@ -724,6 +726,57 @@ const [showLanguageOptions, setShowLanguageOptions] =
 </TouchableOpacity>
 
 
+{/* DUVORO */}
+
+<TouchableOpacity
+  onPress={() =>
+    Linking.openURL(
+      "https://play.google.com/store/apps/details?id=com.duvoro.app"
+    )
+  }
+  style={[
+    styles.settingsItem,
+    {
+      borderColor: colors.border,
+    },
+  ]}
+>
+  <Text
+    style={[
+      styles.settingsItemText,
+      {
+        color: colors.text,
+      },
+    ]}
+  >
+    🧩 DuvOro
+  </Text>
+
+  <Text
+    style={[
+      styles.settingsDescription,
+      {
+        color: colors.textSecondary,
+      },
+    ]}
+  >
+    IQ puzzle game
+  </Text>
+
+  <Text
+    style={[
+      styles.appLink,
+      {
+        color: colors.primary,
+      },
+    ]}
+  >
+    {t("settings.openGooglePlay")}
+  </Text>
+</TouchableOpacity>
+
+
+
 <TouchableOpacity
   style={[
     styles.levelButton,
@@ -815,6 +868,7 @@ const [showLanguageOptions, setShowLanguageOptions] =
   </View>
 </Modal>
 </ScrollView>
+<Snowfall />
     </ImageBackground>
   );
 }

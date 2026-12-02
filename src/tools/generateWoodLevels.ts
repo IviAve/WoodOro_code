@@ -19,8 +19,8 @@ import type { WoodColor } from "../theme/woodColors";
 // SETTINGS
 // ======================================================
 
-const TOTAL_LEVELS = 100;
-const LEVELS_PER_DIFFICULTY = 20;
+const TOTAL_LEVELS = 1000;
+const LEVELS_PER_DIFFICULTY = 200;
 
 const MAX_GENERATION_ATTEMPTS = 100_000;
 const MAX_SOLUTIONS = 401;
@@ -30,7 +30,7 @@ const GAP = 110;
 
 const OUTPUT_FILE = path.resolve(
   process.cwd(),
-  "src/data/generatedLevels.ts"
+  "src/data/generatedLevels1000.ts"
 );
 
 const COLORS: WoodColor[] = [
@@ -65,10 +65,73 @@ type DifficultyConfig = {
 // ======================================================
 
 
+// const getDifficultyConfig = (
+//   levelId: number
+// ): DifficultyConfig => {
+//   if (levelId <= 20) {
+//     return {
+//       difficulty: "VERY EASY",
+//       minPieces: 7,
+//       maxPieces: 10,
+//       minSize: 3,
+//       maxSize: 6,
+//       minSolutions: 401,
+//       maxSolutions: Infinity,
+//     };
+//   }
+
+//   if (levelId <= 40) {
+//     return {
+//       difficulty: "EASY",
+//       minPieces: 7,
+//       maxPieces: 10,
+//       minSize: 3,
+//       maxSize: 6,
+//       minSolutions: 150,
+//       maxSolutions: 400,
+//     };
+//   }
+
+//   if (levelId <= 60) {
+//     return {
+//       difficulty: "MEDIUM",
+//       minPieces: 7,
+//       maxPieces: 9,
+//       minSize: 4,
+//       maxSize: 6,
+//       minSolutions: 70,
+//       maxSolutions: 149,
+//     };
+//   }
+
+//   if (levelId <= 80) {
+//     return {
+//       difficulty: "HARD",
+//       minPieces: 7,
+//       maxPieces: 9,
+//       minSize: 4,
+//       maxSize: 6,
+//       minSolutions: 10,
+//       maxSolutions: 69,
+//     };
+//   }
+
+//   return {
+//     difficulty: "EXTREME",
+//     minPieces: 7,
+//     maxPieces: 8,
+//     minSize: 5,
+//     maxSize: 6,
+//     minSolutions: 1,
+//     maxSolutions: 9,
+//   };
+// };
+
+
 const getDifficultyConfig = (
   levelId: number
 ): DifficultyConfig => {
-  if (levelId <= 20) {
+  if (levelId <= 200) {
     return {
       difficulty: "VERY EASY",
       minPieces: 7,
@@ -80,39 +143,39 @@ const getDifficultyConfig = (
     };
   }
 
-  if (levelId <= 40) {
+  if (levelId <= 400) {
     return {
       difficulty: "EASY",
       minPieces: 7,
       maxPieces: 10,
       minSize: 3,
       maxSize: 6,
-      minSolutions: 150,
+      minSolutions: 100,
       maxSolutions: 400,
     };
   }
 
-  if (levelId <= 60) {
+  if (levelId <= 600) {
     return {
       difficulty: "MEDIUM",
       minPieces: 7,
       maxPieces: 9,
       minSize: 4,
       maxSize: 6,
-      minSolutions: 70,
-      maxSolutions: 149,
+      minSolutions: 20,
+      maxSolutions: 99,
     };
   }
 
-  if (levelId <= 80) {
+  if (levelId <= 800) {
     return {
       difficulty: "HARD",
       minPieces: 7,
       maxPieces: 9,
       minSize: 4,
       maxSize: 6,
-      minSolutions: 10,
-      maxSolutions: 69,
+      minSolutions: 5,
+      maxSolutions: 19,
     };
   }
 
@@ -123,7 +186,7 @@ const getDifficultyConfig = (
     minSize: 5,
     maxSize: 6,
     minSolutions: 1,
-    maxSolutions: 9,
+    maxSolutions: 4,
   };
 };
 
@@ -542,11 +605,12 @@ const matchesDifficulty = (
 
 
 const getHintCount = (levelId: number): number => {
-  if (levelId <= 20) return 0;
-  if (levelId <= 40) return 2;
-  if (levelId <= 50) return 3;
-  if (levelId <= 70) return 4;
-  return 5;
+  if (levelId <= 20) return 1;
+  if (levelId <= 100) return 2;
+  if (levelId <= 400) return 3;
+  if (levelId <= 500) return 4;
+  if (levelId <= 700) return 5;
+  return 6;
 };
 
 const getHintPieceIds = (
@@ -732,7 +796,7 @@ const generateAllLevels = (): WoodLevel[] => {
       counts[level.difficulty]++;
     }
 
-    if (levelId % 5 === 0 || levelId === TOTAL_LEVELS) {
+    if (levelId % 50 === 0 || levelId === TOTAL_LEVELS) {
       console.log(
         `Generated ${levelId}/${TOTAL_LEVELS}`,
         counts

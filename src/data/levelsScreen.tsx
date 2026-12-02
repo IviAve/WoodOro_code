@@ -13,6 +13,8 @@ import {
 } from "react-native";
 
 
+import Snowfall from "@/components/Snowfall";
+
 
 //  import { showRewardedAd } from "@/ads/AdService";
 
@@ -20,7 +22,7 @@ import { useTheme } from "@/theme/useTheme";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 
-import { woodLevels as levels } from "@/data/generatedLevels";
+import { woodLevels as levels } from "@/data/generatedLevels1000";
 
 const PROGRESS_KEY = "Woodoro_highest_level";
 const STATS_KEY = "Woodoro_level_stats";
@@ -561,6 +563,7 @@ export default function LevelsScreen() {
           </View>
         </View>
       </Modal>
+      <Snowfall />
     </ImageBackground>
   );
 }

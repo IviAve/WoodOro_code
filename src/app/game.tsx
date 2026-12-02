@@ -1,6 +1,5 @@
 
 import {
-  ActivityIndicator,
   ImageBackground,
   Pressable,
   ScrollView,
@@ -8,8 +7,10 @@ import {
   StyleSheet,
   Text,
   useWindowDimensions,
-  View,
+  View
 } from "react-native";
+
+import Snowfall from "@/components/Snowfall";
 
 import { useTranslation } from "react-i18next";
 
@@ -19,7 +20,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 
-import { woodLevels } from "@/data/generatedLevels";
+import { woodLevels } from "@/data/generatedLevels1000";
 
 import { useAudioPlayer } from "expo-audio";
 
@@ -77,7 +78,7 @@ export default function GameScreen() {
   const { width, height } = useWindowDimensions();
 const isLandscape = width > height;
 
-const [isChangingLevel, setIsChangingLevel] = useState(false);
+// const [isChangingLevel, setIsChangingLevel] = useState(false);
 
 
   const { colors } = useTheme();
@@ -429,19 +430,10 @@ const resetBoard = () => {
 
 
   const navigateToLevel = (nextLevel: number) => {
-    if (isChangingLevel) return;
-  
-    setIsChangingLevel(true);
-  
-    setTimeout(() => {
-      router.replace({
-        pathname: "/game",
-        params: {
-          level: String(nextLevel),
-          replay: "false",
-        },
-      });
-    }, 150);
+    router.setParams({
+      level: String(nextLevel),
+      replay: "false",
+    });
   };
   
   const handlePreviousLevel = () => {
@@ -769,14 +761,14 @@ const renderSideTray = (pieces: GamePiece[]) => {
       resizeMode="cover"
     >
       <SafeAreaView style={styles.safeArea}>
-      {isChangingLevel && (
+      {/* {isChangingLevel && (
   <View style={styles.loadingOverlay}>
     <ActivityIndicator size="large" color="#A87543" />
     <Text style={styles.loadingText}>
   {t("loadingLevel")}
 </Text>
   </View>
-)}
+)} */}
         <StatusBar barStyle="dark-content" />
 
         <View
@@ -803,7 +795,10 @@ const renderSideTray = (pieces: GamePiece[]) => {
             {/* Заглавна част */}
 
             <View style={styles.header}>
-              <Text style={styles.logo}>WoodOro</Text>
+              <Text style={styles.title}>
+                <Text style={{ color: colors.text }}>Wood</Text>
+                <Text style={{ color: "#65000B" }}>Oro</Text>
+              </Text>
               <Text style={styles.subtitle}>
               {t("woodenPuzzle")}
               </Text>
@@ -967,7 +962,12 @@ const renderSideTray = (pieces: GamePiece[]) => {
         />
       </View>
 
-      <View style={styles.boardForeground}>
+      <View
+  style={[
+    styles.boardForeground,
+    !isLandscape && { transform: [{ translateY: -30 }] },
+  ]}
+>
         <View
           ref={boardRef}
           collapsable={false}
@@ -1124,7 +1124,7 @@ const renderSideTray = (pieces: GamePiece[]) => {
         {showCongratulations && (
   <View style={styles.congratsOverlay}>
     <View style={styles.congratsCard}>
-      <Text style={styles.congratsEmoji}>🎉</Text>
+      <Text style={styles.congratsEmoji}>✨🏆✨</Text>
 
       <Text style={styles.congratsTitle}>
       {t("congratulations")}
@@ -1147,8 +1147,10 @@ const renderSideTray = (pieces: GamePiece[]) => {
     </View>
   </View>
 )}
-      </SafeAreaView>
-    </ImageBackground>
+           </SafeAreaView>
+
+<Snowfall />
+</ImageBackground>
   );
 }
 
@@ -1302,7 +1304,7 @@ const styles = StyleSheet.create({
     width: "100%",
     maxWidth: 430,
     minHeight: 90, // беше 125
-    marginTop: -5,
+    marginTop: -30,
     backgroundColor: "#A87543",
     borderWidth: 5,
     borderColor: "#704323",
@@ -1391,6 +1393,7 @@ const styles = StyleSheet.create({
 
   boardForeground: {
     zIndex: 10,
+    
   },
 
   leftScrollZone: {
@@ -1450,7 +1453,7 @@ const styles = StyleSheet.create({
   },
   
   congratsTitle: {
-    fontSize: 25,
+    fontSize: 20,
     fontWeight: "900",
     color: "#583719",
     textAlign: "center",
@@ -1558,4 +1561,11 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     color: "#704323",
   },
+
+  title: {
+    fontSize: 30,
+    fontWeight: "900",
+    letterSpacing: 4,
+  },
+
 });

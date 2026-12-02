@@ -194,6 +194,9 @@ export default function GoalPreview(
         <Text style={styles.largeTitle}>{t("goal")}</Text>
 
         {renderBoard(largeSize)}
+        <Text style={styles.infoText}>
+  {t("totalPieces")}: {pieces.length}
+</Text>
 
         <View style={styles.levelInfo}>
           <Text style={styles.infoText}>
