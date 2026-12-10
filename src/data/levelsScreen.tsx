@@ -3,10 +3,10 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useState } from "react";
 import {
+  FlatList,
   ImageBackground,
   Modal,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   View
@@ -39,9 +39,9 @@ export default function LevelsScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation();
 
-  // const [highestLevel, setHighestLevel] = useState(1); за заклучване на нивата
+   const [highestLevel, setHighestLevel] = useState(1);  //  за заклучване на нивата
 
-  const [highestLevel, setHighestLevel] = useState(levels.length);
+  // const [highestLevel, setHighestLevel] = useState(levels.length); // за отключване на нивата
 
   const [levelStats, setLevelStats] =
     useState<Record<string, LevelStats>>({});
@@ -97,8 +97,26 @@ export default function LevelsScreen() {
   // };
 
   const loadProgress = async () => {
-    setHighestLevel(levels.length);
+    try {
+      const saved = await AsyncStorage.getItem(PROGRESS_KEY);
+      const level = saved ? Number(saved) : 1;
+  
+      console.log("SAVED PROGRESS:", saved);
+      if (Number.isFinite(level)) {
+        setHighestLevel(
+          Math.min(Math.max(level, 1), levels.length)
+        );
+      }
+    } catch (error) {
+      console.log("Error loading level progress:", error);
+    }
   };
+
+  // за отключване на нивата 
+
+  // const loadProgress = async () => {
+  //   setHighestLevel(levels.length);
+  // };
 
   const loadStats = async () => {
     try {
@@ -231,143 +249,92 @@ export default function LevelsScreen() {
         {t("levels.chooseLevel")}
       </Text>
 
-      <ScrollView
-        contentContainerStyle={
-          styles.levelsContainer
-        }
-        showsVerticalScrollIndicator={false}
+      <FlatList
+  data={levels}
+  keyExtractor={(level) => String(level.id)}
+  numColumns={4}
+  extraData={highestLevel}
+  showsVerticalScrollIndicator={false}
+  contentContainerStyle={styles.levelsContainer}
+  columnWrapperStyle={{ justifyContent: "center" }}
+  initialNumToRender={20}
+  maxToRenderPerBatch={20}
+  windowSize={5}
+  renderItem={({ item: level }) => {
+    const unlocked = level.id <= highestLevel;
+    const completed = level.id < highestLevel;
+    const current = level.id === highestLevel;
+
+    return (
+      <Pressable
+        disabled={!unlocked}
+        onPress={() => handleLevelPress(level.id)}
+        style={[
+          styles.levelButton,
+          {
+            backgroundColor: colors.card,
+            shadowColor: colors.black,
+          },
+          !unlocked && [
+            styles.lockedButton,
+            { backgroundColor: colors.surface },
+          ],
+          completed && [
+            styles.completedButton,
+            { backgroundColor: colors.surface },
+          ],
+          current && [
+            styles.currentButton,
+            { backgroundColor: colors.primary },
+          ],
+        ]}
       >
-        {levels.map((level) => {
-          const unlocked =
-            level.id <= highestLevel;
+        {completed ? (
+          <Text style={[styles.check, { color: colors.primary }]}>
+            ✓
+          </Text>
+        ) : !unlocked ? (
+          <Text style={styles.lock}>🔒</Text>
+        ) : (
+          <Text style={[styles.play, { color: colors.white }]}>
+            ▶
+          </Text>
+        )}
 
-          const completed =
-            level.id < highestLevel;
+        <Text
+          style={[
+            styles.levelNumber,
+            { color: current ? colors.white : colors.text },
+            !unlocked && { color: colors.textSecondary },
+          ]}
+        >
+          {level.id}
+        </Text>
 
-          const current =
-            level.id === highestLevel;
+        {unlocked && (
+          <Text
+            style={[
+              styles.difficulty,
+              {
+                color: current
+                  ? colors.white
+                  : colors.textSecondary,
+              },
+            ]}
+          >
+            {level.difficulty ?? ""}
+          </Text>
+        )}
 
-          return (
-            <Pressable
-              key={level.id}
-              disabled={!unlocked}
-              onPress={() =>
-                handleLevelPress(level.id)
-              }
-              style={[
-                styles.levelButton,
-                {
-                  backgroundColor:
-                    colors.card,
-                  shadowColor:
-                    colors.black,
-                },
-
-                !unlocked && [
-                  styles.lockedButton,
-                  {
-                    backgroundColor:
-                      colors.surface,
-                  },
-                ],
-
-                completed && [
-                  styles.completedButton,
-                  {
-                    backgroundColor:
-                      colors.surface,
-                  },
-                ],
-
-                current && [
-                  styles.currentButton,
-                  {
-                    backgroundColor:
-                      colors.primary,
-                  },
-                ],
-              ]}
-            >
-              {completed ? (
-                <Text
-                  style={[
-                    styles.check,
-                    {
-                      color:
-                        colors.primary,
-                    },
-                  ]}
-                >
-                  ✓
-                </Text>
-              ) : !unlocked ? (
-                <Text style={styles.lock}>
-                  🔒
-                </Text>
-              ) : (
-                <Text
-                  style={[
-                    styles.play,
-                    {
-                      color:
-                        colors.white,
-                    },
-                  ]}
-                >
-                  ▶
-                </Text>
-              )}
-
-              <Text
-                style={[
-                  styles.levelNumber,
-                  {
-                    color: current
-                      ? colors.white
-                      : colors.text,
-                  },
-                  !unlocked && {
-                    color:
-                      colors.textSecondary,
-                  },
-                ]}
-              >
-                {level.id}
-              </Text>
-              {unlocked && (
-  <Text
-    style={[
-      styles.difficulty,
-      {
-        color: current
-          ? colors.white
-          : colors.textSecondary,
-      },
-    ]}
-  >
-    {/* {level.difficulty} */}
-
-    {level.difficulty ?? ""}
-  </Text>
-)}
-
-              {current && (
-                <Text
-                  style={[
-                    styles.currentText,
-                    {
-                      color:
-                        colors.white,
-                    },
-                  ]}
-                >
-                  {t("levels.current")}
-                </Text>
-              )}
-            </Pressable>
-          );
-        })}
-      </ScrollView>
+        {current && (
+          <Text style={[styles.currentText, { color: colors.white }]}>
+            {t("levels.current")}
+          </Text>
+        )}
+      </Pressable>
+    );
+  }}
+/>
 
       {/* ================= MODAL ================= */}
 
@@ -591,9 +558,6 @@ const styles = StyleSheet.create({
   levelsContainer: {
     width: "92%",
     alignSelf: "center",
-    flexDirection: "row",
-    flexWrap: "wrap",
-    justifyContent: "center",
     paddingTop: 30,
     paddingBottom: 40,
   },

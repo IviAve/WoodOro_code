@@ -161,7 +161,7 @@ export default function GoalPreview(
     style={styles.preview}
     onPress={() => setExpanded(true)}
   >
-    {renderBoard(60)}
+    {renderBoard(50)}
   </Pressable>
 
   <Text style={styles.title}>
@@ -274,8 +274,8 @@ const styles = StyleSheet.create({
   },
   
   preview: {
-    width: 70,
-    height: 70,
+    width: 60,
+    height: 60,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: "#8B542C",

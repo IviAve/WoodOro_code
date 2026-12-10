@@ -2,7 +2,7 @@
   "expo": {
     "name": "WoodOro",
     "slug": "woodoro",
-    "version": "1.0.6",
+    "version": "1.0.8",
     "orientation": "default",
     "icon": "./assets/images/woodoro-icon-512.png",
     "scheme": "woodoro",
@@ -12,7 +12,7 @@
     },
     "android": {
       "package": "com.Woodoro.woodoro",
-      "versionCode": 6,
+      "versionCode": 8,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/woodoro-icon-512.png",
         "backgroundColor": "#E8D5B5"
@@ -33,7 +33,7 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#E8D5B5",
-          "image": "./assets/images/image_WoodOro.png",
+          "image": "./assets/images/image_WoodOro2.png",
           "imageWidth": 76
         }
       ],
